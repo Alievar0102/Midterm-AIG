@@ -16,12 +16,13 @@ public class MotherDuckFSM : MonoBehaviour
 
     private float timerIdlePatrol;
 
-    public Sensor sensor;
+    private Sensor sensor;
 
     public Transform fox;
 
     void Start()
     {
+        sensor = GetComponent<Sensor>();
         currentState = State.Idle;
     }
 

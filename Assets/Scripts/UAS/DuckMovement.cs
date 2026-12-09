@@ -5,16 +5,20 @@ public class DuckMovement : MonoBehaviour
 {
     private NavMeshAgent agent;
 
+    private Vector3 prevDestination;
+    private bool hasDestination = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetSpeed(float speed)
     {
-        
+        if (agent == null || !agent.isOnNavMesh) return;
+
+        agent.speed = speed;
     }
 
     public void DuckMove(Vector3 destination)
@@ -22,7 +26,14 @@ public class DuckMovement : MonoBehaviour
         if (agent == null || !agent.isOnNavMesh) return;
 
         agent.isStopped = false;
-        agent.SetDestination(destination);
+
+        if (!hasDestination || destination != prevDestination)
+        {
+            agent.SetDestination(destination);
+
+            prevDestination = destination;
+            hasDestination = true;
+        }
     }
 
     public void DuckStop()
@@ -30,10 +41,14 @@ public class DuckMovement : MonoBehaviour
         if (agent == null || !agent.isOnNavMesh) return;
 
         agent.isStopped = true;
+        hasDestination = false;
     }
 
     public bool IsDestinationReached()
     {
-        return !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance;
+        if (agent == null || !agent.isOnNavMesh) return false;
+
+        return !agent.pathPending && agent.hasPath
+            && agent.remainingDistance <= agent.stoppingDistance;
     }
 }
