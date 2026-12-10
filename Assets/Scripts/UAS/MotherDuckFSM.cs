@@ -26,8 +26,11 @@ public class MotherDuckFSM : MonoBehaviour
     private Vector3 homePosition;
 
     [Header("Patrol")]
+    public Transform[] patrolGroups;
     public Transform[] waypoints;
     private int waypointIndex;
+    private Transform currentGroup;
+    private Transform prevPoint;
 
     [Header("Investigate")]
     public float searchDuration = 3f;
@@ -52,6 +55,7 @@ public class MotherDuckFSM : MonoBehaviour
     void Start()
     {
         movement = GetComponent<DuckMovement>();
+        if (sensor == null) sensor = GetComponent<Sensor>();
         stats = GetComponent<MotherDuck>();
         homePosition = transform.position;
 
@@ -60,7 +64,6 @@ public class MotherDuckFSM : MonoBehaviour
 
         currentState = State.Idle;
         EnterState(State.Idle);
-
     }
 
     void Update()
@@ -93,7 +96,7 @@ public class MotherDuckFSM : MonoBehaviour
             timerIdlePatrol -= Time.deltaTime;
             if (timerIdlePatrol <= 0f)
             {
-                if (waypoints != null && waypoints.Length > 0) ChangeState(State.Patrol);
+                if (HasPatrolRoute()) ChangeState(State.Patrol);
                 else SetRandomTimer();
             }
         }
@@ -148,11 +151,7 @@ public class MotherDuckFSM : MonoBehaviour
 
     private void UpdatePatrol()
     {
-        if (movement.IsDestinationReached())
-        {
-            waypointIndex = (waypointIndex + 1) % waypoints.Length;
-            movement.DuckMove(waypoints[waypointIndex].position);
-        }
+        if (movement.IsDestinationReached()) MoveToNextPatrolPoint();
     }
 
     private void UpdateInvestigate()
@@ -236,8 +235,7 @@ public class MotherDuckFSM : MonoBehaviour
             case State.Patrol:
                 SetSpeed(stats != null ? stats.speedPatrol : 0f);
                 SetRandomTimer();
-                waypointIndex = GetNearestWaypoint();
-                movement.DuckMove(waypoints[waypointIndex].position);
+                StartPatrol();
                 break;
 
             case State.Investigate:
@@ -283,6 +281,91 @@ public class MotherDuckFSM : MonoBehaviour
     private float DistanceToFox()
     {
         return Vector3.Distance(transform.position, fox.position);
+    }
+
+    private bool HasPatrolRoute()
+    {
+        if (patrolGroups != null)
+        {
+            foreach (Transform group in patrolGroups)
+            {
+                if (group != null && group.childCount > 0) return true;
+            }
+        }
+
+        return waypoints != null && waypoints.Length > 0;
+    }
+
+    private void StartPatrol()
+    {
+        currentGroup = FindNearestPatrolGroup();
+        prevPoint = null;
+
+        if (currentGroup != null) MoveToNextPatrolPoint();
+        else
+        {
+            waypointIndex = GetNearestWaypoint();
+            movement.DuckMove(waypoints[waypointIndex].position);
+        }
+    }
+
+    private void MoveToNextPatrolPoint()
+    {
+        if (currentGroup != null)
+        {
+            Transform point = GetRandomPoint();
+            if (point != null) movement.DuckMove(point.position);
+        }
+        else
+        {
+            waypointIndex = (waypointIndex + 1) % waypoints.Length;
+            movement.DuckMove(waypoints[waypointIndex].position);
+        }
+    }
+
+    private Transform FindNearestPatrolGroup()
+    {
+        if (patrolGroups == null) return null;
+
+        Transform nearest = null;
+        float shortestDistance = Mathf.Infinity;
+
+        foreach (Transform group in patrolGroups)
+        {
+            if (group == null || group.childCount == 0) continue;
+
+            float distance = Vector3.Distance(transform.position, group.position);
+            if (distance < shortestDistance)
+            {
+                shortestDistance = distance;
+                nearest = group;
+            }
+        }
+
+        return nearest;
+    }
+
+    private Transform GetRandomPoint()
+    {
+        if (currentGroup == null || currentGroup.childCount == 0) return null;
+
+        if (currentGroup.childCount == 1)
+        {
+            prevPoint = currentGroup.GetChild(0);
+            return prevPoint;
+        }
+
+        Transform newPoint;
+
+        do
+        {
+            int index = Random.Range(0, currentGroup.childCount);
+            newPoint = currentGroup.GetChild(index);
+        } while (newPoint == prevPoint);
+
+        prevPoint = newPoint;
+
+        return newPoint;
     }
 
     private int GetNearestWaypoint()
