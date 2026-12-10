@@ -9,6 +9,13 @@ public class DucklingFSM : MonoBehaviour
 
     public State currentState;
 
+    public float minPlayInterval;
+    public float maxPlayInterval;
+    private float playTimer;
+    public float minPlayDuration;
+    public float maxPlayDuration;
+    private float playCountdown;
+
     public Sensor sensor;
 
     public Transform fox;
@@ -16,7 +23,7 @@ public class DucklingFSM : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentState = State.Idle;
+        ChangeState(State.Idle);
     }
 
     // Update is called once per frame
@@ -46,12 +53,24 @@ public class DucklingFSM : MonoBehaviour
     {
         if (sensor.isFoxSeen) ChangeState(State.Flee);
         else if (sensor.isFoxHeard) ChangeState(State.Alert);
+        else
+        {
+            playTimer -= Time.deltaTime;
+
+            if (playTimer <= 0f) ChangeState(State.Play);
+        }
     }
 
     private void CheckPlay()
     {
         if (sensor.isFoxSeen) ChangeState(State.Flee);
         else if (sensor.isFoxHeard) ChangeState(State.Alert);
+        else
+        {
+            playCountdown -= Time.deltaTime;
+
+            if (playCountdown <= 0f) ChangeState(State.Idle);
+        }
     }
 
     private void CheckAlert()
@@ -70,5 +89,12 @@ public class DucklingFSM : MonoBehaviour
         if (currentState == newState) return;
 
         currentState = newState;
+
+        if (currentState == State.Idle)
+        {
+            if (playTimer <= 0f)
+                playTimer = Random.Range(minPlayInterval, maxPlayInterval);
+        }
+        if (currentState == State.Play) playCountdown = Random.Range(minPlayDuration, maxPlayDuration);
     }
 }

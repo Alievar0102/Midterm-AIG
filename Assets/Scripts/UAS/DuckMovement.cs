@@ -72,4 +72,23 @@ public class DuckMovement : MonoBehaviour
         result = center;
         return false;
     }
+
+    public void PondAccess(bool canEnterPond)
+    {
+        if (agent == null) return;
+
+        if (canEnterPond)
+            agent.areaMask = 1 << NavMesh.GetAreaFromName("Pond");
+        else
+            agent.areaMask = 1 << NavMesh.GetAreaFromName("Walkable");
+    }
+
+    public void AllowAllAccess()
+    {
+        if (agent == null) return;
+
+        agent.areaMask =
+            (1 << NavMesh.GetAreaFromName("Pond")) |
+            (1 << NavMesh.GetAreaFromName("Walkable"));
+    }
 }
