@@ -2,22 +2,24 @@ using UnityEngine;
 
 public class MotherDuck : MonoBehaviour
 {
-    public float speedIdle;
-    public float speedPatrol;
-    public float speedInvestigate;
-    public float speedChase;
+    [Header("Speed per state")]
+    public float speedIdle = 1.5f;
+    public float speedPatrol = 2f;
+    public float speedInvestigate = 3f;
+    public float speedChase = 5f;
 
-    public float attackDamage;
+    [Header("Ram attack")]
+    public float attackDamage = 25f;
+    public float attackCooldown = 1.5f;
+    public float knockbackForce = 8f;
+    public float stunDuration = 0.4f;
 
     public Transform fox;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         

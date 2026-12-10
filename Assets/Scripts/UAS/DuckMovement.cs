@@ -1,20 +1,24 @@
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(NavMeshAgent))]
 public class DuckMovement : MonoBehaviour
 {
     private NavMeshAgent agent;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+
+    }
+
+    public void SetSpeed(float speed)
+    {
+        if (agent == null || speed <= 0f) return;
+        agent.speed = speed;
     }
 
     public void DuckMove(Vector3 destination)
@@ -30,10 +34,42 @@ public class DuckMovement : MonoBehaviour
         if (agent == null || !agent.isOnNavMesh) return;
 
         agent.isStopped = true;
+        agent.ResetPath();
+        agent.velocity = Vector3.zero;
     }
 
     public bool IsDestinationReached()
     {
-        return !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance;
+        if (agent == null || !agent.isOnNavMesh) return false;
+        if (agent.pathPending) return false;
+        if (!agent.hasPath) return true;
+        return agent.remainingDistance <= agent.stoppingDistance;
+    }
+
+    public void FaceTarget(Vector3 target)
+    {
+        Vector3 direction = target - transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude < 0.001f) return;
+
+        Quaternion lookRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, 10f * Time.deltaTime);
+    }
+
+    public bool GetRandomPoint(Vector3 center, float range, out Vector3 result)
+    {
+        for (int i = 0; i < 10; i++)
+        {
+            Vector3 randomPoint = center + Random.insideUnitSphere * range;
+
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, 1f, NavMesh.AllAreas))
+            {
+                result = hit.position;
+                return true;
+            }
+        }
+
+        result = center;
+        return false;
     }
 }
