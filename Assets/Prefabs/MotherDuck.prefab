@@ -72,12 +72,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ed4a36532dfe04da85bd1e96928cde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sensor
-  radiusSight: 0
-  angleSight: 0
-  radiusHearing: 0
+  radiusSight: 10
+  angleSight: 90
+  radiusHearing: 20
   lastHeardPosition: {x: 0, y: 0, z: 0}
   lastHeardTime: 0
-  soundMemory: 0
+  soundMemory: 3
   fox: {fileID: 0}
   duckEyes: {fileID: 2772596098093569297}
   maskFox:

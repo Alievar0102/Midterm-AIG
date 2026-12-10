@@ -57,7 +57,7 @@ public class DuckMovement : MonoBehaviour
         {
             Vector3 randomPoint = center + Random.insideUnitSphere * range;
 
-            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, 1f, NavMesh.AllAreas))
+            if (NavMesh.SamplePosition(randomPoint, out NavMeshHit hit, 1f, agent != null ? agent.areaMask : NavMesh.AllAreas))
             {
                 result = hit.position;
                 return true;

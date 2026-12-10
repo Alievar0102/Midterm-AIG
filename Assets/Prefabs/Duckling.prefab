@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 4229888493099657036}
   - component: {fileID: 1047216288296257837}
   - component: {fileID: 6114244148402088120}
+  - component: {fileID: 997681602977817068}
   m_Layer: 7
   m_Name: Duckling
   m_TagString: Untagged
@@ -125,12 +126,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9ed4a36532dfe04da85bd1e96928cde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sensor
-  radiusSight: 0
-  angleSight: 0
-  radiusHearing: 0
+  radiusSight: 7
+  angleSight: 120
+  radiusHearing: 15
   lastHeardPosition: {x: 0, y: 0, z: 0}
   lastHeardTime: 0
-  soundMemory: 0
+  soundMemory: 2
   fox: {fileID: 0}
   duckEyes: {fileID: 6175507214361071171}
   maskFox:
@@ -183,6 +184,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83268fbb764d1514fa79cccb69500be7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Duckling
+  speedIdle: 1.5
   speedPlay: 2
   speedAlert: 3
   speedFlee: 4
@@ -194,9 +196,27 @@ MonoBehaviour:
   maxZ: 35
   alertDistance: 3
   alertInterval: 0.3
+  wanderRadius: 3
+  wanderPause: 2
   playPoints: {fileID: 0}
   exitPoints: {fileID: 0}
   fox: {fileID: 0}
+--- !u!114 &997681602977817068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ce69d34f4d8df478848e74011743ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 50
+  isImmune: 0
+  deactivateOnDeath: 1
+  currentHealth: 0
 --- !u!1 &4117380567660629633
 GameObject:
   m_ObjectHideFlags: 0

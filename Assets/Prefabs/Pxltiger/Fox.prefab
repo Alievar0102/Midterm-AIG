@@ -126,6 +126,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 11ce42ae0167d864b81c5ce6ec0f49f2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8010431026846653493}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 11ce42ae0167d864b81c5ce6ec0f49f2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -1469311943930732380}
   m_SourcePrefab: {fileID: 100100000, guid: 11ce42ae0167d864b81c5ce6ec0f49f2, type: 3}
 --- !u!1 &5770772213323223304 stripped
 GameObject:
@@ -205,7 +208,23 @@ MonoBehaviour:
   attackAngle: 120
   maskTarget:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
+--- !u!114 &-1469311943930732380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770772213323223304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ce69d34f4d8df478848e74011743ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 100
+  isImmune: 0
+  deactivateOnDeath: 0
+  currentHealth: 0
 --- !u!4 &6583759544162388914 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 11ce42ae0167d864b81c5ce6ec0f49f2, type: 3}

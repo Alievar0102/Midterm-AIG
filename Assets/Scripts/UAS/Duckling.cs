@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Duckling : MonoBehaviour
 {
+    public float speedIdle = 1.5f;
     public float speedPlay = 2f;
     public float speedAlert = 3f;
     public float speedFlee = 4f;
@@ -16,6 +17,12 @@ public class Duckling : MonoBehaviour
     public float alertDistance = 3f;
     public float alertInterval = 0.3f;
     private float alertTimer;
+
+    [Header("Idle")]
+    public float wanderRadius = 3f;
+    public float wanderPause = 2f;
+    private float wanderTimer;
+    private Vector3 homePosition;
 
     [Header("References")]
     private DucklingFSM fsm;
@@ -40,6 +47,7 @@ public class Duckling : MonoBehaviour
         fsm = GetComponent<DucklingFSM>();
         sensor = GetComponent<Sensor>();
         movement = GetComponent<DuckMovement>();
+        homePosition = transform.position;
     }
 
     // Update is called once per frame
@@ -60,6 +68,11 @@ public class Duckling : MonoBehaviour
             }
 
             prevState = fsm.currentState;
+
+            if (fsm.currentState == DucklingFSM.State.Idle) movement.SetSpeed(speedIdle);
+            if (fsm.currentState == DucklingFSM.State.Play) movement.SetSpeed(speedPlay);
+            if (fsm.currentState == DucklingFSM.State.Alert) movement.SetSpeed(speedAlert);
+            if (fsm.currentState == DucklingFSM.State.Flee) movement.SetSpeed(speedFlee);
 
             if (fsm.currentState == DucklingFSM.State.Idle)
             {
@@ -114,9 +127,15 @@ public class Duckling : MonoBehaviour
 
     private void Idle()
     {
-        if (movement.IsDestinationReached())
+        if (!movement.IsDestinationReached()) return;
+
+        wanderTimer -= Time.deltaTime;
+        if (wanderTimer <= 0f)
         {
-            movement.DuckStop();
+            if (movement.GetRandomPoint(homePosition, wanderRadius, out Vector3 point))
+                movement.DuckMove(point);
+
+            wanderTimer = wanderPause;
         }
     }
 
@@ -155,7 +174,7 @@ public class Duckling : MonoBehaviour
             Vector3 destination = transform.position + (fleeDirection * fleeDistance);
 
             destination.x = Mathf.Clamp(destination.x, minX, maxX);
-            destination.z = Mathf.Clamp(destination.y, minZ, maxZ);
+            destination.z = Mathf.Clamp(destination.z, minZ, maxZ);
 
             movement.DuckMove(destination);
 

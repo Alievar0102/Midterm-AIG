@@ -95,17 +95,17 @@ public class FoxController : MonoBehaviour
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
-        Debug.Log("H: " + horizontal + " | V: " + vertical);
-
         Vector3 forward = Vector3.forward;
         Vector3 right = Vector3.right;
 
         if (cameraTransform != null)
         {
-            forward = cameraTransform.forward;
-            right = cameraTransform.right;
-            forward.y = 0f;
-            right.y = 0f;
+            forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up);
+            if (forward.sqrMagnitude < 0.01f)
+                forward = Vector3.ProjectOnPlane(cameraTransform.up, Vector3.up);
+
+            right = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up);
+
             forward.Normalize();
             right.Normalize();
         }

@@ -901,7 +901,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4679429792132600136, guid: ed038570edb73d4498aff13df52ecb7d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.7
+      value: 33.85
       objectReference: {fileID: 0}
     - target: {fileID: 4679429792132600136, guid: ed038570edb73d4498aff13df52ecb7d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -909,7 +909,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4679429792132600136, guid: ed038570edb73d4498aff13df52ecb7d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -22.9
+      value: -37.73
       objectReference: {fileID: 0}
     - target: {fileID: 4679429792132600136, guid: ed038570edb73d4498aff13df52ecb7d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -9325,6 +9325,7 @@ GameObject:
   - component: {fileID: 1134737375}
   - component: {fileID: 1134737374}
   - component: {fileID: 1134737377}
+  - component: {fileID: 1134737378}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -9450,6 +9451,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1134737378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134737373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d00eb304f2be4564a9fecb48d9ac2a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  target: {fileID: 2588763078540877415}
+  offset: {x: 0, y: 15, z: -10}
+  smoothTime: 0.15
 --- !u!1 &1142099692
 GameObject:
   m_ObjectHideFlags: 0
@@ -15290,6 +15306,53 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -589636498092662895, guid: 0490d361329f4eb4ea7b4947f5a3a65c, type: 3}
+--- !u!1 &1795901246
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1795901248}
+  - component: {fileID: 1795901247}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1795901247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795901246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 109beeddc6001094d85a7838cb64a551, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  foxHealth: {fileID: 2588763078540877416}
+  ducklings: []
+  restartKey: 114
+--- !u!4 &1795901248
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1795901246}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.03872, y: 1.2, z: 8.15203}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1797930788 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4851889434177408402, guid: 5d25700d49b3cb34d88b7ead54bcaa7a, type: 3}
@@ -18237,6 +18300,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6583759544162388914, guid: d721255375b1af740a30f34f2caaa1d1, type: 3}
   m_PrefabInstance: {fileID: 2588763078540877409}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2588763078540877416 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -1469311943930732380, guid: d721255375b1af740a30f34f2caaa1d1, type: 3}
+  m_PrefabInstance: {fileID: 2588763078540877409}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ce69d34f4d8df478848e74011743ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1001 &6947209751510587594
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18410,3 +18484,4 @@ SceneRoots:
   - {fileID: 2588763078540877409}
   - {fileID: 2093154296}
   - {fileID: 855862723}
+  - {fileID: 1795901248}
