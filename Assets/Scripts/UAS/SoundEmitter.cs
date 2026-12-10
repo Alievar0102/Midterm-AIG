@@ -11,15 +11,6 @@ public class SoundEmitter : MonoBehaviour
 
     private float lastRadius;
     private float lastEmitTime = -10f;
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
 
     public void EmitSound(float radiusSound)
     {
