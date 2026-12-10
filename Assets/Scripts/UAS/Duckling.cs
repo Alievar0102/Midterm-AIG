@@ -6,14 +6,18 @@ public class Duckling : MonoBehaviour
     public float speedAlert;
     public float speedFlee;
 
+    [Header("Flee")]
     public float fleeDistance;
     public float fleeInterval = 0.3f;
     private float fleeTimer;
+    public float minX, maxX, minZ, maxZ;
 
+    [Header("Alert")]
     public float alertDistance;
     public float alertInterval = 0.3f;
     private float alertTimer;
 
+    [Header("References")]
     private DucklingFSM fsm;
     private Sensor sensor;
     private DuckMovement movement;
@@ -149,6 +153,9 @@ public class Duckling : MonoBehaviour
         {
             Vector3 fleeDirection = (transform.position - fox.position).normalized;
             Vector3 destination = transform.position + (fleeDirection * fleeDistance);
+
+            destination.x = Mathf.Clamp(destination.x, minX, maxX);
+            destination.z = Mathf.Clamp(destination.y, minZ, maxZ);
 
             movement.DuckMove(destination);
 

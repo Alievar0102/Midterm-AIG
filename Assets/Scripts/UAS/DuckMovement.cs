@@ -10,11 +10,6 @@ public class DuckMovement : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
 
-    void Update()
-    {
-
-    }
-
     public void SetSpeed(float speed)
     {
         if (agent == null || speed <= 0f) return;

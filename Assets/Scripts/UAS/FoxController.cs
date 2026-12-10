@@ -29,7 +29,7 @@ public class FoxController : MonoBehaviour
     public LayerMask maskTarget;
 
     [Header("Animation (optional)")]
-    public Animator animator;
+    private Animator animator;
 
     private Rigidbody rb;
     private SoundEmitter soundEmitter;
@@ -48,6 +48,7 @@ public class FoxController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         soundEmitter = GetComponent<SoundEmitter>();
+        animator = GetComponent<Animator>();
 
         rb.constraints = RigidbodyConstraints.FreezeRotation;
 
@@ -93,6 +94,8 @@ public class FoxController : MonoBehaviour
     {
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
+
+        Debug.Log("H: " + horizontal + " | V: " + vertical);
 
         Vector3 forward = Vector3.forward;
         Vector3 right = Vector3.right;
@@ -200,7 +203,9 @@ public class FoxController : MonoBehaviour
 
         Vector3 flatVelocity = rb.linearVelocity;
         flatVelocity.y = 0f;
+
         animator.SetFloat("Speed", flatVelocity.magnitude);
+        animator.SetBool("IsRunning", IsRunning);
     }
 
     private void OnDrawGizmosSelected()
