@@ -51,4 +51,19 @@ public class DuckMovement : MonoBehaviour
         return !agent.pathPending && agent.hasPath
             && agent.remainingDistance <= agent.stoppingDistance;
     }
+
+    public void PondAccess(bool canEnterPond)
+    {
+        if (canEnterPond)
+            agent.areaMask = 1 << NavMesh.GetAreaFromName("Pond");
+        else
+            agent.areaMask = 1 << NavMesh.GetAreaFromName("Walkable");
+    }
+
+    public void AllowAllAccess()
+    {
+        agent.areaMask =
+            (1 << NavMesh.GetAreaFromName("Pond")) |
+            (1 << NavMesh.GetAreaFromName("Walkable"));
+    }
 }
