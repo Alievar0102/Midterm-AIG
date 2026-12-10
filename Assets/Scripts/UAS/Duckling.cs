@@ -2,18 +2,18 @@ using UnityEngine;
 
 public class Duckling : MonoBehaviour
 {
-    public float speedPlay;
-    public float speedAlert;
-    public float speedFlee;
+    public float speedPlay = 2f;
+    public float speedAlert = 3f;
+    public float speedFlee = 4f;
 
     [Header("Flee")]
-    public float fleeDistance;
+    public float fleeDistance = 5f;
     public float fleeInterval = 0.3f;
     private float fleeTimer;
     public float minX, maxX, minZ, maxZ;
 
     [Header("Alert")]
-    public float alertDistance;
+    public float alertDistance = 3f;
     public float alertInterval = 0.3f;
     private float alertTimer;
 

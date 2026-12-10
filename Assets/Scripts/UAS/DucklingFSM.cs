@@ -9,20 +9,22 @@ public class DucklingFSM : MonoBehaviour
 
     public State currentState;
 
-    public float minPlayInterval;
-    public float maxPlayInterval;
+    public float minPlayInterval = 5f;
+    public float maxPlayInterval = 8f;
     private float playTimer;
-    public float minPlayDuration;
-    public float maxPlayDuration;
+    public float minPlayDuration = 5f;
+    public float maxPlayDuration = 10f;
     private float playCountdown;
 
-    public Sensor sensor;
+    private Sensor sensor;
 
     public Transform fox;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        sensor = GetComponent<Sensor>();
+
         ChangeState(State.Idle);
     }
 

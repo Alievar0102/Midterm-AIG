@@ -10,7 +10,13 @@ GameObject:
   m_Component:
   - component: {fileID: 4679429792132600136}
   - component: {fileID: 3980038341058449255}
-  m_Layer: 0
+  - component: {fileID: 1093475894435220638}
+  - component: {fileID: 5064715334003387843}
+  - component: {fileID: 1503780272308057961}
+  - component: {fileID: 4229888493099657036}
+  - component: {fileID: 1047216288296257837}
+  - component: {fileID: 6114244148402088120}
+  m_Layer: 7
   m_Name: Duckling
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -26,13 +32,14 @@ Transform:
   m_GameObject: {fileID: 3197161625654482172}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 6, y: 6, z: 6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2557270660064734563}
   - {fileID: 8635696113140982207}
   - {fileID: 715359961868217088}
+  - {fileID: 6175507214361071171}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!205 &3980038341058449255
@@ -62,6 +69,165 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1848257901927256175}
   m_Enabled: 1
+--- !u!64 &1093475894435220638
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 785052114165295480, guid: c017422da0e62644eb6d54e8fddac8fd, type: 3}
+--- !u!195 &5064715334003387843
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.11
+  m_Speed: 3.5
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 0.2
+  m_BaseOffset: 0
+  m_WalkableMask: 1
+  m_ObstacleAvoidanceType: 4
+--- !u!114 &1503780272308057961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ed4a36532dfe04da85bd1e96928cde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sensor
+  radiusSight: 0
+  angleSight: 0
+  radiusHearing: 0
+  lastHeardPosition: {x: 0, y: 0, z: 0}
+  lastHeardTime: 0
+  soundMemory: 0
+  fox: {fileID: 0}
+  duckEyes: {fileID: 6175507214361071171}
+  maskFox:
+    serializedVersion: 2
+    m_Bits: 8
+  maskObstacle:
+    serializedVersion: 2
+    m_Bits: 64
+  isFoxSeen: 0
+  isFoxHeard: 0
+--- !u!114 &4229888493099657036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2799059d5626c20468c68d79038927bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DuckMovement
+--- !u!114 &1047216288296257837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04d8f5173023ffd43826c59b1c261a3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DucklingFSM
+  currentState: 0
+  minPlayInterval: 5
+  maxPlayInterval: 8
+  minPlayDuration: 5
+  maxPlayDuration: 10
+  fox: {fileID: 0}
+--- !u!114 &6114244148402088120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3197161625654482172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83268fbb764d1514fa79cccb69500be7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Duckling
+  speedPlay: 2
+  speedAlert: 3
+  speedFlee: 4
+  fleeDistance: 5
+  fleeInterval: 0.3
+  minX: -34
+  maxX: 37
+  minZ: -40
+  maxZ: 35
+  alertDistance: 3
+  alertInterval: 0.3
+  playPoints: {fileID: 0}
+  exitPoints: {fileID: 0}
+  fox: {fileID: 0}
+--- !u!1 &4117380567660629633
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6175507214361071171}
+  m_Layer: 7
+  m_Name: DuckEyes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6175507214361071171
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4117380567660629633}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.094, z: 0.079}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4679429792132600136}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1038010879256055019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -113,6 +279,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 8674c3ba71834fc4bb53092563ebffbf, type: 3}
       propertyPath: m_Name
       value: SM_RubberDuck_LOD2
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 8674c3ba71834fc4bb53092563ebffbf, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -181,6 +351,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_RubberDuck_LOD0
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c017422da0e62644eb6d54e8fddac8fd, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -247,6 +421,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 5fb7cd40e94fa0840946c75886956798, type: 3}
       propertyPath: m_Name
       value: SM_RubberDuck_LOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5fb7cd40e94fa0840946c75886956798, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

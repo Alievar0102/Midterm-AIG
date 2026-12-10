@@ -11,7 +11,7 @@ public class MotherDuckFSM : MonoBehaviour
     public State currentState;
 
     [Header("References")]
-    public Sensor sensor;
+    private Sensor sensor;
     public Transform fox;
     private DuckMovement movement;
     private MotherDuck stats;
