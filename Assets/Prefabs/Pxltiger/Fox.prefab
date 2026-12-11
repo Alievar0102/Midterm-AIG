@@ -176,7 +176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoundEmitter
   maskDuck:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   showSoundGizmo: 1
   gizmoDuration: 0.3
 --- !u!114 &8010431026846653493

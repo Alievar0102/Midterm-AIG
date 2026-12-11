@@ -127,7 +127,7 @@ MonoBehaviour:
   searchDuration: 3
   searchTurnSpeed: 90
   chaseUpdateInterval: 0.2
-  radiusAttack: 1.5
+  radiusAttack: 2.5
   attackExitBuffer: 0.5
   attackWindup: 0.4
 --- !u!114 &8561823292508328093
