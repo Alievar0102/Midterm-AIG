@@ -6,16 +6,9 @@ public class Pathfinding : MonoBehaviour
 {
     GridBlock gridReference;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gridReference = GetComponent<GridBlock>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public List<Node> FindPath(Vector3 startInput, Vector3 targetInput)

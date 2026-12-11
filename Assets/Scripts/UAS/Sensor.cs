@@ -22,13 +22,11 @@ public class Sensor : MonoBehaviour
 
     public bool IsFoxDetected { get { return isFoxSeen || isFoxHeard; } }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         StartCoroutine(SensoryRoutine());
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isFoxHeard && (Time.time - lastHeardTime > soundMemory)) ClearSound();

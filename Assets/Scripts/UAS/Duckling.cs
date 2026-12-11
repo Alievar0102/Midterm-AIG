@@ -41,7 +41,6 @@ public class Duckling : MonoBehaviour
 
     public Transform fox;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         fsm = GetComponent<DucklingFSM>();
@@ -50,7 +49,6 @@ public class Duckling : MonoBehaviour
         homePosition = transform.position;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (fsm.currentState != prevState)
@@ -69,18 +67,16 @@ public class Duckling : MonoBehaviour
 
             prevState = fsm.currentState;
 
-            if (fsm.currentState == DucklingFSM.State.Idle) movement.SetSpeed(speedIdle);
-            if (fsm.currentState == DucklingFSM.State.Play) movement.SetSpeed(speedPlay);
-            if (fsm.currentState == DucklingFSM.State.Alert) movement.SetSpeed(speedAlert);
-            if (fsm.currentState == DucklingFSM.State.Flee) movement.SetSpeed(speedFlee);
-
             if (fsm.currentState == DucklingFSM.State.Idle)
             {
+                movement.SetSpeed(speedIdle);
                 prevPoint = null;
             }
 
             if (fsm.currentState == DucklingFSM.State.Play)
             {
+                movement.SetSpeed(speedPlay);
+
                 Transform destination = FindStartPoint();
                 if (destination != null)
                 {
@@ -91,8 +87,17 @@ public class Duckling : MonoBehaviour
                 }
             }
 
-            if (fsm.currentState == DucklingFSM.State.Alert) alertTimer = 0f;
-            if (fsm.currentState == DucklingFSM.State.Flee) fleeTimer = 0f;
+            if (fsm.currentState == DucklingFSM.State.Alert)
+            {
+                movement.SetSpeed(speedAlert);
+                alertTimer = 0f;
+            }
+
+            if (fsm.currentState == DucklingFSM.State.Flee)
+            {
+                movement.SetSpeed(speedFlee);
+                fleeTimer = 0f;
+            }
         }
 
         if (enteringPond)
