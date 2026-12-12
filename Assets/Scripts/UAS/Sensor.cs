@@ -13,6 +13,7 @@ public class Sensor : MonoBehaviour
 
     public Transform fox;
     public Transform duckEyes;
+    public float foxCenterHeight = 0.5f;
 
     public LayerMask maskFox;
     public LayerMask maskObstacle;
@@ -57,20 +58,22 @@ public class Sensor : MonoBehaviour
         if (fox == null || duckEyes == null) return;
 
         Collider[] rangeChecks = Physics.OverlapSphere(transform.position, radiusSight, maskFox);
+        if (rangeChecks.Length == 0) return;
 
-        if (rangeChecks.Length != 0)
+        Vector3 eyePosition = duckEyes.position;
+        Vector3 foxCenter = fox.position + Vector3.up * foxCenterHeight;
+
+        Vector3 flatDirection = foxCenter - eyePosition;
+        flatDirection.y = 0f;
+        Vector3 flatForward = duckEyes.forward;
+        flatForward.y = 0f;
+
+        if (Vector3.Angle(flatForward, flatDirection) < angleSight / 2f)
         {
-            Vector3 directionToFox = (fox.position - duckEyes.position).normalized;
+            Vector3 toFox = foxCenter - eyePosition;
 
-            if (Vector3.Angle(duckEyes.forward, directionToFox) < (angleSight / 2))
-            {
-                float distanceToFox = Vector3.Distance(duckEyes.position, fox.position);
-
-                if (!Physics.Raycast(duckEyes.position, directionToFox, distanceToFox, maskObstacle))
-                    isFoxSeen = true;
-                else isFoxSeen = false;
-            }
-            else isFoxSeen = false;
+            if (!Physics.Raycast(eyePosition, toFox.normalized, toFox.magnitude, maskObstacle))
+                isFoxSeen = true;
         }
     }
 
