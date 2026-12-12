@@ -24,18 +24,11 @@ public class GridBlock : MonoBehaviour
 
     int gridSizeX, gridSizeY;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeDiameter);
         gridSizeY = Mathf.RoundToInt(gridWorldSize.y / nodeDiameter);
         CreateGrid();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     void CreateGrid()

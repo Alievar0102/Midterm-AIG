@@ -20,7 +20,6 @@ public class DucklingFSM : MonoBehaviour
 
     public Transform fox;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         sensor = GetComponent<Sensor>();
@@ -28,26 +27,14 @@ public class DucklingFSM : MonoBehaviour
         ChangeState(State.Idle);
     }
 
-    // Update is called once per frame
     void Update()
     {
         switch (currentState)
         {
-            case State.Idle:
-                CheckIdle();
-                break;
-
-            case State.Play:
-                CheckPlay();
-                break;
-
-            case State.Alert:
-                CheckAlert();
-                break;
-
-            case State.Flee:
-                CheckFlee();
-                break;
+            case State.Idle: CheckIdle(); break;
+            case State.Play: CheckPlay(); break;
+            case State.Alert: CheckAlert(); break;
+            case State.Flee: CheckFlee(); break;
         }
     }
 
